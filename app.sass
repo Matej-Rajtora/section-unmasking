@@ -1,0 +1,67 @@
+$colors: #3C969B,#D99A09
+
+html
+    margin: 0 auto
+    scroll-behavior: smooth
+    scroll-snap-type: y mandatory
+    
+    &::-webkit-scrollbar
+        width: 0px
+        background: transparent
+    
+body
+    margin: 0px
+    min-width: 320px
+    background-color: white
+    min-height: 100dvh
+    color: white
+
+
+.slide
+    height: 100vh
+    border-top-left-radius: 40px
+    border-top-right-radius: 40px
+    position: sticky
+    scroll-snap-align: start
+    scroll-snap-stop: always
+    top: 0px
+    box-shadow: 0 -10px 20px rgba(0,0,0,0.1)
+    overflow-y: auto
+    overflow-x: hidden
+    -webkit-overflow-scrolling: touch
+    display: block
+    &::-webkit-scrollbar
+        width: 0px
+        background: transparent
+    &:nth-child(1)
+        border-top-left-radius: 0px
+        border-top-right-radius: 0px
+        
+.hero
+    background-image: url("https://images.unsplash.com/photo-1673939976646-ead4e1e1b7c6?q=80&w=2832&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")
+    background-size: cover
+    background-position: center
+.third
+    background-image: url("https://images.unsplash.com/photo-1680026319202-fcb822e0ab91?q=80&w=2960&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D")
+    background-size: cover
+    background-position: center
+
+    
+
+$max-sections: 20
+
+@for $i from 1 through $max-sections 
+  .slide:nth-child(#{$i}) 
+    z-index: $i
+    $index: (($i - 1) % length($colors)) + 1
+    background-color: nth($colors, $index)
+  
+.inner-wrapper
+    padding: 100px
+    display: flex
+    flex-direction: column
+    gap: 25px 
+    p
+        font-size: 24px
+    h1
+        font-size: 48px   
