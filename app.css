@@ -1,3 +1,7 @@
+* {
+  box-sizing: border-box;
+}
+
 html {
   margin: 0 auto;
   scroll-behavior: smooth;
@@ -25,8 +29,7 @@ body {
   scroll-snap-stop: always;
   top: 0px;
   box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.1);
-  overflow-y: auto;
-  overflow-x: hidden;
+  overflow: hidden;
   -webkit-overflow-scrolling: touch;
   display: block;
 }
@@ -156,6 +159,12 @@ body {
   display: flex;
   flex-direction: column;
   gap: 25px;
+  overflow-y: auto;
+  height: 100%;
+}
+.inner-wrapper::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
 }
 .inner-wrapper p {
   font-size: 24px;
